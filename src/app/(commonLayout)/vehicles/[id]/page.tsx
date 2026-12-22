@@ -15,8 +15,8 @@ import {
 } from "lucide-react";
 import { getVehicleById } from "@/src/services/vehicle/vehicleService";
 import { formatBDT } from "@/src/components/modules/vehicles/VehicleCard";
+import BookingWidget from "@/src/components/modules/bookings/BookingWidget";
 import { Badge } from "@/src/components/ui/badge";
-import { Button } from "@/src/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/src/components/ui/card";
 import { Separator } from "@/src/components/ui/separator";
 
@@ -188,18 +188,12 @@ export default async function VehicleDetailsPage({
                   <p className="text-xs text-muted-foreground">Verified Fleet Owner</p>
                 </div>
               </div>
-              <Button className="w-full" disabled={!vehicle.isAvailable} asChild={vehicle.isAvailable}>
-                {vehicle.isAvailable ? (
-                  <Link href={`/login?callbackUrl=/vehicles/${vehicle.id}`}>
-                    Book this vehicle (Phase 4)
-                  </Link>
-                ) : (
-                  <>Currently Unavailable</>
-                )}
-              </Button>
-              <p className="text-center text-xs text-muted-foreground">
-                Online booking &amp; SSLCommerz checkout arrives in Phase 4.
-              </p>
+              <BookingWidget
+                vehicleId={vehicle.id}
+                ownerId={vehicle.ownerId}
+                pricePerDay={Number(vehicle.pricePerDay)}
+                isAvailable={vehicle.isAvailable}
+              />
             </CardContent>
           </Card>
         </div>
