@@ -157,6 +157,43 @@ export default async function VehicleDetailsPage({
               </CardContent>
             </Card>
           )}
+
+          <Card>
+            <CardHeader>
+              <CardTitle>
+                Customer Reviews ({vehicle.reviewCount})
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {!vehicle.reviews || vehicle.reviews.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  No reviews yet. Complete a trip to share feedback.
+                </p>
+              ) : (
+                <div className="space-y-4">
+                  {vehicle.reviews.map((review) => (
+                    <div
+                      key={review.id}
+                      className="rounded-md border border-border bg-secondary/50 p-4"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-sm font-medium text-foreground">
+                          {review.customer.name}
+                        </p>
+                        <Badge variant="accent">{review.rating} / 5</Badge>
+                      </div>
+                      <p className="mt-2 text-sm text-muted-foreground">
+                        {review.comment}
+                      </p>
+                      <p className="mt-2 text-xs text-muted-foreground">
+                        {new Date(review.createdAt).toLocaleDateString()}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
         </div>
 
         {/* Right: booking summary & owner */}
