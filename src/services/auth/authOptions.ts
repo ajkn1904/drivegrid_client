@@ -4,7 +4,7 @@ import GoogleProvider from "next-auth/providers/google";
 import { TRole } from "@/src/types";
 
 const API_BASE_URL =
-  process.env.NEXT_PUBLIC_BASE_API_URL || "http://localhost:5000/api";
+  process.env.BASE_API_URL || "http://localhost:5000/api";
 
 declare module "next-auth" {
   interface Session {
