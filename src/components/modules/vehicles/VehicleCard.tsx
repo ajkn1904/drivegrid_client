@@ -50,7 +50,13 @@ export default function VehicleCard({ vehicle }: { vehicle: IVehicle }) {
             </p>
           </div>
           <div className="flex items-center gap-1 text-xs font-medium text-foreground">
-            <Star className="size-3.5 text-primary" />
+            <Star
+              className={
+                vehicle.avgRating > 0
+                  ? "size-3.5 fill-amber-400 text-amber-500"
+                  : "size-3.5 text-amber-500"
+              }
+            />
             <span>{vehicle.avgRating > 0 ? vehicle.avgRating.toFixed(1) : "New"}</span>
           </div>
         </div>

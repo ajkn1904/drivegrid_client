@@ -36,6 +36,7 @@ export default async function VehiclesPage({
 
   const vehicles = vehiclesResult?.data || [];
   const meta = vehiclesResult?.meta;
+  const queryKey = JSON.stringify(params);
 
   return (
     <div>
@@ -51,7 +52,7 @@ export default async function VehiclesPage({
         <Suspense
           fallback={<div className="h-32 animate-pulse rounded-lg bg-secondary" />}
         >
-          <VehicleFilters cities={cities} />
+          <VehicleFilters key={queryKey} cities={cities} />
         </Suspense>
 
         {errorMessage ? (
@@ -71,7 +72,11 @@ export default async function VehiclesPage({
           </div>
         ) : (
           <>
-            <StaggerContainer className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <StaggerContainer
+              key={queryKey}
+              animateOnMount
+              className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            >
               {vehicles.map((vehicle) => (
                 <StaggerItem key={vehicle.id}>
                   <VehicleCard vehicle={vehicle} />

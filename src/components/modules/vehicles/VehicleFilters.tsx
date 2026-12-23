@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, useState } from "react";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { FormEvent, useState, useTransition } from "react";
+import { Loader2, Search, SlidersHorizontal, X } from "lucide-react";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
 
@@ -16,6 +16,7 @@ const selectClassName =
 export default function VehicleFilters({ cities }: VehicleFiltersProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [isPending, startTransition] = useTransition();
 
   const [searchTerm, setSearchTerm] = useState(searchParams.get("searchTerm") || "");
   const [type, setType] = useState(searchParams.get("type") || "");
@@ -50,7 +51,9 @@ export default function VehicleFilters({ cities }: VehicleFiltersProps) {
     }
 
     params.set("page", "1");
-    router.push(`/vehicles?${params.toString()}`);
+    startTransition(() => {
+      router.push(`/vehicles?${params.toString()}`, { scroll: false });
+    });
   };
 
   const resetFilters = () => {
@@ -61,7 +64,9 @@ export default function VehicleFilters({ cities }: VehicleFiltersProps) {
     setMinPrice("");
     setMaxPrice("");
     setSort("createdAt:desc");
-    router.push("/vehicles");
+    startTransition(() => {
+      router.push("/vehicles", { scroll: false });
+    });
   };
 
   return (
@@ -73,8 +78,15 @@ export default function VehicleFilters({ cities }: VehicleFiltersProps) {
         <span className="flex items-center gap-2 text-sm font-semibold text-foreground">
           <SlidersHorizontal className="size-4 text-primary" />
           Search &amp; Filter
+          {isPending && <Loader2 className="size-3.5 animate-spin text-primary" />}
         </span>
-        <Button type="button" variant="ghost" size="sm" onClick={resetFilters}>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          disabled={isPending}
+          onClick={resetFilters}
+        >
           <X className="size-3.5" />
           Reset
         </Button>
@@ -156,7 +168,9 @@ export default function VehicleFilters({ cities }: VehicleFiltersProps) {
             <option value="avgRating:desc">Top rated</option>
             <option value="year:desc">Newest model year</option>
           </select>
-          <Button type="submit">Apply</Button>
+          <Button type="submit" disabled={isPending}>
+            {isPending ? <Loader2 className="size-4 animate-spin" /> : "Apply"}
+          </Button>
         </div>
       </div>
     </form>

@@ -39,8 +39,8 @@ export default function OwnerBookingsTable({
   ) => {
     setBusyId(bookingId);
     try {
-      await updateBookingStatus(bookingId, accessToken, status);
-      toast.success(`Booking marked as ${status}`);
+      const res = await updateBookingStatus(bookingId, accessToken, status);
+      toast.success(res.message || `Booking marked as ${status}`);
       router.refresh();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Action failed");

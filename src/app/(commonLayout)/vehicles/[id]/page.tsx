@@ -85,7 +85,13 @@ export default async function VehicleDetailsPage({
                 {vehicle.address}, {vehicle.city}
               </span>
               <span className="flex items-center gap-1">
-                <Star className="size-4 text-primary" />
+                <Star
+                  className={
+                    vehicle.avgRating > 0
+                      ? "size-4 fill-amber-400 text-amber-500"
+                      : "size-4 text-amber-500"
+                  }
+                />
                 {vehicle.avgRating > 0
                   ? `${vehicle.avgRating.toFixed(1)} (${vehicle.reviewCount} reviews)`
                   : "No reviews yet"}
@@ -180,7 +186,10 @@ export default async function VehicleDetailsPage({
                         <p className="text-sm font-medium text-foreground">
                           {review.customer.name}
                         </p>
-                        <Badge variant="accent">{review.rating} / 5</Badge>
+                        <Badge variant="outline" className="gap-1">
+                          <Star className="size-3 fill-amber-400 text-amber-500" />
+                          {review.rating} / 5
+                        </Badge>
                       </div>
                       <p className="mt-2 text-sm text-muted-foreground">
                         {review.comment}

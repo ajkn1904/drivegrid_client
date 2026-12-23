@@ -83,7 +83,7 @@ export default function ReviewModal({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button size="sm" variant="outline">
-          <Star className="size-3.5 text-primary" />
+          <Star className="size-3.5 text-amber-500" />
           Review
         </Button>
       </DialogTrigger>
@@ -107,14 +107,19 @@ export default function ReviewModal({
                   onClick={() => setValue("rating", value, { shouldValidate: true })}
                   aria-label={`Rate ${value} out of 5`}
                   className={cn(
-                    "flex size-9 items-center justify-center rounded-md border transition-colors",
+                    "flex size-9 cursor-pointer items-center justify-center rounded-md border transition-colors",
                     value <= selectedRating
-                      ? "border-primary bg-accent text-primary"
-                      : "border-border bg-background text-muted-foreground hover:text-foreground"
+                      ? "border-amber-400 bg-amber-50 text-amber-500 dark:bg-amber-950/30"
+                      : "border-border bg-background text-muted-foreground hover:border-amber-300 hover:text-amber-500"
                   )}
                 >
                   <Star
-                    className={cn("size-4", value <= selectedRating && "fill-primary")}
+                    className={cn(
+                      "size-4",
+                      value <= selectedRating
+                        ? "fill-amber-400 text-amber-500"
+                        : "text-muted-foreground"
+                    )}
                   />
                 </button>
               ))}

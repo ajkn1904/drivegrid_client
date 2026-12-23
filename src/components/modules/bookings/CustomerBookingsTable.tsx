@@ -52,15 +52,17 @@ export default function CustomerBookingsTable({
   };
 
   const handleCancel = async (booking: IBooking) => {
-    const confirmed = window.confirm(
-      `Cancel booking for "${booking.vehicle.title}"?`
-    );
+    const promptText =
+      booking.paymentStatus === "PAID"
+        ? `Cancel booking for "${booking.vehicle.title}"? Your paid amount will be refunded.`
+        : `Cancel booking for "${booking.vehicle.title}"?`;
+    const confirmed = window.confirm(promptText);
     if (!confirmed) return;
 
     setBusyId(booking.id);
     try {
-      await updateBookingStatus(booking.id, accessToken, "CANCELLED");
-      toast.success("Booking cancelled");
+      const res = await updateBookingStatus(booking.id, accessToken, "CANCELLED");
+      toast.success(res.message || "Booking cancelled");
       router.refresh();
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Cancel failed");
@@ -178,8 +180,8 @@ export default function CustomerBookingsTable({
                       />
                     )}
                     {booking.review && (
-                      <Badge variant="accent">
-                        <Star className="mr-1 size-3 fill-primary" />
+                      <Badge variant="outline" className="gap-1">
+                        <Star className="size-3 fill-amber-400 text-amber-500" />
                         {booking.review.rating}/5
                       </Badge>
                     )}
