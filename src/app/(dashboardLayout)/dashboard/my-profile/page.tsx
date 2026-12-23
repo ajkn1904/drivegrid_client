@@ -13,12 +13,12 @@ export default async function MyProfilePage() {
 
   return (
     <div className="space-y-6">
-      <div>
+      <div className="mx-auto max-w-xl text-center">
         <h1 className="text-2xl font-semibold tracking-tight text-foreground">
           My Profile
         </h1>
         <p className="text-sm text-muted-foreground">
-          Manage your personal contact information.
+          Manage your personal contact information and profile photo.
         </p>
       </div>
 

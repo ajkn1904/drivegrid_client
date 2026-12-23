@@ -1,18 +1,19 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { IVehicle } from "@/src/types";
 import {
-  parseImageUrls,
   TVehicleFormInput,
   TVehicleFormValues,
   vehicleFormSchema,
 } from "@/src/zodValidations/vehicle.validation";
 import { createVehicle, updateVehicle } from "@/src/services/vehicle/vehicleService";
+import ImageUploader from "@/src/components/shared/ImageUploader";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
 import { Label } from "@/src/components/ui/label";
@@ -36,6 +37,8 @@ export default function VehicleForm({
   redirectTo = "/dashboard/owner/vehicles",
 }: VehicleFormProps) {
   const router = useRouter();
+  const [existingUrls, setExistingUrls] = useState<string[]>(initialData?.images || []);
+  const [newFiles, setNewFiles] = useState<File[]>([]);
 
   const {
     register,
@@ -58,7 +61,6 @@ export default function VehicleForm({
           pricePerDay: Number(initialData.pricePerDay),
           plateNumber: initialData.plateNumber,
           description: initialData.description,
-          imageUrlsText: initialData.images?.join("\n") || "",
           isAvailable: initialData.isAvailable,
         }
       : {
@@ -86,16 +88,16 @@ export default function VehicleForm({
       pricePerDay: values.pricePerDay,
       plateNumber: values.plateNumber.toUpperCase(),
       description: values.description,
-      images: parseImageUrls(values.imageUrlsText),
+      images: existingUrls,
       isAvailable: values.isAvailable,
     };
 
     try {
       if (mode === "create") {
-        await createVehicle(accessToken, payload);
+        await createVehicle(accessToken, payload, newFiles);
         toast.success("Vehicle added to your fleet");
       } else if (initialData) {
-        await updateVehicle(initialData.id, accessToken, payload);
+        await updateVehicle(initialData.id, accessToken, payload, newFiles);
         toast.success("Vehicle updated successfully");
       }
 
@@ -107,12 +109,22 @@ export default function VehicleForm({
   };
 
   return (
-    <Card className="max-w-3xl">
+    <Card className="mx-auto w-full max-w-3xl shadow-sm">
       <CardHeader>
         <CardTitle>{mode === "create" ? "Add New Vehicle" : "Edit Vehicle"}</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+          <ImageUploader
+            label="Vehicle Photos"
+            helperText="Upload up to 6 photos (JPG, PNG, WebP or GIF, max 5MB each). Removed photos are deleted automatically."
+            existingUrls={existingUrls}
+            newFiles={newFiles}
+            onExistingChange={setExistingUrls}
+            onNewFilesChange={setNewFiles}
+            maxFiles={6}
+          />
+
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2 sm:col-span-2">
               <Label htmlFor="title">Listing title</Label>
@@ -244,15 +256,6 @@ export default function VehicleForm({
                   {errors.description.message}
                 </p>
               )}
-            </div>
-
-            <div className="space-y-2 sm:col-span-2">
-              <Label htmlFor="imageUrlsText">Image URLs (one per line, optional)</Label>
-              <Textarea
-                id="imageUrlsText"
-                placeholder="https://images.unsplash.com/..."
-                {...register("imageUrlsText")}
-              />
             </div>
 
             <label className="flex items-center gap-2 text-sm font-medium text-foreground sm:col-span-2">

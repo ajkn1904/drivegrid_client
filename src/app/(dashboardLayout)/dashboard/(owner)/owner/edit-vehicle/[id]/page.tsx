@@ -26,7 +26,7 @@ export default async function EditVehiclePage({
 
   return (
     <div className="space-y-6">
-      <div>
+      <div className="mx-auto max-w-3xl text-center">
         <h1 className="text-2xl font-semibold tracking-tight text-foreground">
           Edit Vehicle
         </h1>

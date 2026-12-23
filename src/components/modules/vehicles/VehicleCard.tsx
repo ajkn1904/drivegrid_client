@@ -15,7 +15,7 @@ export default function VehicleCard({ vehicle }: { vehicle: IVehicle }) {
   const coverImage = vehicle.images?.[0];
 
   return (
-    <Card className="overflow-hidden py-0 transition-shadow hover:shadow-md">
+    <Card className="group overflow-hidden py-0 transition-shadow duration-300 hover:shadow-lg">
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-secondary">
         {coverImage ? (
           <Image
@@ -23,7 +23,7 @@ export default function VehicleCard({ vehicle }: { vehicle: IVehicle }) {
             alt={vehicle.title}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full items-center justify-center text-muted-foreground">

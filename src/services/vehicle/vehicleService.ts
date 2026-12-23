@@ -84,11 +84,22 @@ export interface VehicleMutationPayload {
 
 export async function createVehicle(
   accessToken: string,
-  payload: VehicleMutationPayload
+  payload: VehicleMutationPayload,
+  files: File[] = []
 ): Promise<IApiResponse<IVehicle>> {
+  const body =
+    files.length > 0
+      ? (() => {
+          const formData = new FormData();
+          formData.append("data", JSON.stringify(payload));
+          files.forEach((file) => formData.append("images", file));
+          return formData;
+        })()
+      : JSON.stringify(payload);
+
   const res = await serverFetch.post("/vehicles", {
     accessToken,
-    body: JSON.stringify(payload),
+    body,
   });
   const data = await res.json();
   if (!res.ok || !data?.success) {
@@ -100,11 +111,22 @@ export async function createVehicle(
 export async function updateVehicle(
   id: string,
   accessToken: string,
-  payload: Partial<VehicleMutationPayload>
+  payload: Partial<VehicleMutationPayload>,
+  files: File[] = []
 ): Promise<IApiResponse<IVehicle>> {
+  const body =
+    files.length > 0
+      ? (() => {
+          const formData = new FormData();
+          formData.append("data", JSON.stringify(payload));
+          files.forEach((file) => formData.append("images", file));
+          return formData;
+        })()
+      : JSON.stringify(payload);
+
   const res = await serverFetch.patch(`/vehicles/${id}`, {
     accessToken,
-    body: JSON.stringify(payload),
+    body,
   });
   const data = await res.json();
   if (!res.ok || !data?.success) {

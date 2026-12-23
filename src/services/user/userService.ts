@@ -71,11 +71,26 @@ export async function updateUserBlockStatus(
 
 export async function updateMyProfile(
   accessToken: string,
-  payload: { name?: string; phone?: string; avatarUrl?: string }
+  payload: {
+    name?: string;
+    phone?: string;
+    avatarUrl?: string;
+    removeAvatar?: boolean;
+  },
+  avatarFile?: File | null
 ): Promise<IApiResponse<IManagedUser>> {
+  const body = avatarFile
+    ? (() => {
+        const formData = new FormData();
+        formData.append("data", JSON.stringify(payload));
+        formData.append("avatar", avatarFile);
+        return formData;
+      })()
+    : JSON.stringify(payload);
+
   const res = await serverFetch.patch("/users/me", {
     accessToken,
-    body: JSON.stringify(payload),
+    body,
   });
   const data = await res.json();
   if (!res.ok || !data?.success) {

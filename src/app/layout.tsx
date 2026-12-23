@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "sonner";
 import AuthProvider from "../providers/AuthProvider";
+import Footer from "@/src/components/shared/Footer";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,17 +21,25 @@ export const metadata: Metadata = {
     "Rent verified cars and bikes with real-time availability, instant booking, and secure online payments.",
 };
 
+const THEME_INIT_SCRIPT = `try{if(localStorage.getItem("drivegrid-theme")==="dark"){document.documentElement.classList.add("dark")}}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col font-sans antialiased`}
+      >
         <AuthProvider>
           <Toaster position="top-right" />
-          {children}
+          <div className="flex-1">{children}</div>
+          <Footer />
         </AuthProvider>
       </body>
     </html>

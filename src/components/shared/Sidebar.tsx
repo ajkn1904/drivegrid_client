@@ -20,6 +20,7 @@ import { getSidebarItems } from "@/src/utils/getSidebarItems";
 import { TRole } from "@/src/types";
 import { Badge } from "@/src/components/ui/badge";
 import { Button } from "@/src/components/ui/button";
+import ThemeToggle from "@/src/components/shared/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const ICONS = {
@@ -104,16 +105,17 @@ export default function Sidebar({ userName, userEmail, userRole }: SidebarProps)
         })}
       </nav>
 
-      <div className="border-t border-border p-4">
+      <div className="flex items-center gap-2 border-t border-border p-4">
         <Button
           variant="outline"
           size="sm"
-          className="w-full justify-start"
+          className="flex-1 justify-start"
           onClick={() => signOut({ callbackUrl: "/login" })}
         >
           <LogOut className="size-4" />
           Sign out
         </Button>
+        <ThemeToggle />
       </div>
     </div>
   );
@@ -125,14 +127,17 @@ export default function Sidebar({ userName, userEmail, userRole }: SidebarProps)
         <Link href="/" className="font-semibold tracking-tight">
           Drive<span className="text-primary">Grid</span>
         </Link>
-        <button
-          type="button"
-          className="inline-flex size-9 items-center justify-center rounded-md border border-border"
-          onClick={() => setOpen(true)}
-          aria-label="Open sidebar"
-        >
-          <Menu className="size-4" />
-        </button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            className="inline-flex size-9 items-center justify-center rounded-md border border-border"
+            onClick={() => setOpen(true)}
+            aria-label="Open sidebar"
+          >
+            <Menu className="size-4" />
+          </button>
+        </div>
       </div>
 
       {/* Mobile drawer */}

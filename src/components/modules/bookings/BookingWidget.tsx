@@ -16,7 +16,7 @@ import { createBooking } from "@/src/services/booking/bookingService";
 import { initBookingPayment } from "@/src/services/payment/paymentService";
 import { formatBDT } from "@/src/components/modules/vehicles/VehicleCard";
 import { Button } from "@/src/components/ui/button";
-import { Input } from "@/src/components/ui/input";
+import { DateInput } from "@/src/components/ui/DateInput";
 import { Label } from "@/src/components/ui/label";
 import { Textarea } from "@/src/components/ui/textarea";
 import { Separator } from "@/src/components/ui/separator";
@@ -156,7 +156,7 @@ export default function BookingWidget({
       <div className="grid grid-cols-2 gap-3">
         <div className="space-y-1.5">
           <Label htmlFor="startDate">Pickup date</Label>
-          <Input id="startDate" type="date" min={today} {...register("startDate")} />
+          <DateInput id="startDate" min={today} {...register("startDate")} />
           {errors.startDate && (
             <p className="text-xs font-medium text-primary">{errors.startDate.message}</p>
           )}
@@ -164,9 +164,8 @@ export default function BookingWidget({
 
         <div className="space-y-1.5">
           <Label htmlFor="endDate">Return date</Label>
-          <Input
+          <DateInput
             id="endDate"
-            type="date"
             min={startDate || today}
             {...register("endDate")}
           />

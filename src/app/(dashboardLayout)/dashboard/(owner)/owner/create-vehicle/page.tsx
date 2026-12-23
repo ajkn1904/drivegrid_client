@@ -8,12 +8,12 @@ export default async function CreateVehiclePage() {
 
   return (
     <div className="space-y-6">
-      <div>
+      <div className="mx-auto max-w-3xl text-center">
         <h1 className="text-2xl font-semibold tracking-tight text-foreground">
           List a Vehicle
         </h1>
         <p className="text-sm text-muted-foreground">
-          Provide accurate specifications and pickup details for renters.
+          Provide accurate specifications and upload photos for renters.
         </p>
       </div>
       <VehicleForm mode="create" accessToken={session.user.accessToken} />

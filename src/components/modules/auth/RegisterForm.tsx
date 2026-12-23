@@ -14,6 +14,7 @@ import {
 import { registerUser } from "@/src/services/auth/registerUser";
 import { Button } from "@/src/components/ui/button";
 import { Input } from "@/src/components/ui/input";
+import { PasswordInput } from "@/src/components/ui/PasswordInput";
 import { Label } from "@/src/components/ui/label";
 import {
   Card,
@@ -74,7 +75,7 @@ export default function RegisterForm() {
   };
 
   return (
-    <Card className="w-full max-w-md">
+    <Card className="mx-auto w-full max-w-md shadow-lg">
       <CardHeader>
         <CardTitle>Create your account</CardTitle>
         <CardDescription>
@@ -137,9 +138,8 @@ export default function RegisterForm() {
 
           <div className="space-y-2">
             <Label htmlFor="password">Password</Label>
-            <Input
+            <PasswordInput
               id="password"
-              type="password"
               placeholder="Minimum 6 characters"
               autoComplete="new-password"
               {...register("password")}
@@ -151,9 +151,8 @@ export default function RegisterForm() {
 
           <div className="space-y-2">
             <Label htmlFor="confirmPassword">Confirm password</Label>
-            <Input
+            <PasswordInput
               id="confirmPassword"
-              type="password"
               placeholder="Re-enter your password"
               autoComplete="new-password"
               {...register("confirmPassword")}
