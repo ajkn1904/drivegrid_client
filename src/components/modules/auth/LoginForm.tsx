@@ -182,7 +182,6 @@ export default function LoginForm() {
             Continue with Google
           </Button>
 
-          {/* Interactive Demo Credentials (matches Touriciouz UX) */}
           <div className="space-y-2.5 rounded-lg border border-border bg-secondary/80 p-3.5">
             <div className="flex items-center justify-between">
               <p className="text-xs font-semibold tracking-wider text-foreground uppercase">

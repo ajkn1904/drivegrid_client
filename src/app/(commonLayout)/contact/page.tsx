@@ -89,7 +89,6 @@ export default function ContactPage() {
       />
 
       <div className="mx-auto max-w-7xl space-y-16 px-4 py-16 sm:px-6 lg:px-8">
-        {/* Contact Info Grid */}
         <StaggerContainer className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {CONTACT_INFO.map((item) => {
             const Icon = item.icon;
@@ -121,14 +120,12 @@ export default function ContactPage() {
           })}
         </StaggerContainer>
 
-        {/* Form + HQ / Socials */}
         <div className="grid items-start gap-8 lg:grid-cols-5">
           <FadeIn direction="right" className="lg:col-span-3">
             <ContactForm />
           </FadeIn>
 
           <FadeIn direction="left" className="space-y-6 lg:col-span-2">
-            {/* HQ Card */}
             <div className="overflow-hidden rounded-lg border border-border bg-background shadow-xs">
               <div className="relative h-52 w-full bg-secondary">
                 <Image
@@ -162,7 +159,6 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Social Links */}
             <div className="rounded-lg border border-border bg-secondary p-6">
               <h3 className="text-base font-semibold text-foreground">Connect Directly</h3>
               <p className="mt-1 text-xs text-muted-foreground">
@@ -190,7 +186,6 @@ export default function ContactPage() {
           </FadeIn>
         </div>
 
-        {/* Emergency Support Strip */}
         <FadeIn className="rounded-xl border border-border bg-slate-950 p-6 text-slate-50 sm:p-8">
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex items-center gap-4">

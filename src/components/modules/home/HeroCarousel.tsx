@@ -97,7 +97,6 @@ export default function HeroCarousel() {
         </motion.div>
       </AnimatePresence>
 
-      {/* Slide Content */}
       <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-4 sm:px-6 lg:px-8">
         <AnimatePresence mode="wait">
           <motion.div
@@ -140,7 +139,6 @@ export default function HeroCarousel() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Bottom Controls */}
         <div className="absolute right-4 bottom-6 left-4 flex items-center justify-between sm:right-6 sm:left-6 lg:right-8 lg:left-8">
           <div className="flex items-center gap-2">
             {SLIDES.map((slide, idx) => (

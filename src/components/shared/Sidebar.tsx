@@ -140,7 +140,6 @@ export default function Sidebar({
 
   return (
     <>
-      {/* Mobile top bar */}
       <div className="flex h-14 items-center justify-between border-b border-border bg-background px-4 md:hidden print:hidden">
         <Link href="/" className="font-semibold tracking-tight">
           Drive<span className="text-primary">Grid</span>
@@ -163,7 +162,6 @@ export default function Sidebar({
         </div>
       </div>
 
-      {/* Mobile drawer */}
       {open && (
         <div className="fixed inset-0 z-50 flex md:hidden">
           <div className="fixed inset-0 bg-foreground/40" onClick={() => setOpen(false)} />
@@ -173,7 +171,6 @@ export default function Sidebar({
         </div>
       )}
 
-      {/* Desktop sidebar */}
       <aside className="hidden w-64 shrink-0 border-r border-border bg-background md:block print:hidden">
         <div className="sticky top-0 h-screen">{navContent}</div>
       </aside>

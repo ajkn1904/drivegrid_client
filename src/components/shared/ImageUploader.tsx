@@ -101,7 +101,6 @@ export default function ImageUploader({
         </span>
       </div>
 
-      {/* Preview grid */}
       {(existingUrls.length > 0 || previews.length > 0) && (
         <div
           className={cn(
@@ -161,7 +160,6 @@ export default function ImageUploader({
         </div>
       )}
 
-      {/* Click / drop zone */}
       <input
         ref={inputRef}
         type="file"

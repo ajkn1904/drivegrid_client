@@ -60,7 +60,6 @@ const VALUES = [
 export default function AboutPage() {
   return (
     <div>
-      {/* Banner */}
       <PageBanner
         eyebrow="Trusted Mobility Platform"
         title="About DriveGrid"
@@ -85,7 +84,6 @@ export default function AboutPage() {
       </PageBanner>
 
       <div className="mx-auto max-w-7xl space-y-24 px-4 py-20 sm:px-6 lg:px-8">
-        {/* Hero Split + Floating Rating Card (mirrors Touriciouz) */}
         <section className="grid items-center gap-12 lg:grid-cols-2">
           <FadeIn direction="right" className="space-y-6">
             <span className="inline-flex items-center gap-2 rounded-md bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground">
@@ -138,7 +136,6 @@ export default function AboutPage() {
           </FadeIn>
         </section>
 
-        {/* Our Story Split */}
         <section id="our-story" className="grid items-center gap-12 lg:grid-cols-2">
           <FadeIn direction="right" className="relative order-2 lg:order-1">
             <div className="relative h-[400px] overflow-hidden rounded-xl border border-border shadow-md sm:h-[460px]">
@@ -179,7 +176,6 @@ export default function AboutPage() {
           </FadeIn>
         </section>
 
-        {/* Why DriveGrid */}
         <section className="space-y-10">
           <FadeIn className="text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-foreground">
@@ -213,7 +209,6 @@ export default function AboutPage() {
           </StaggerContainer>
         </section>
 
-        {/* Core Values */}
         <section className="space-y-8">
           <FadeIn className="text-center">
             <h2 className="text-3xl font-semibold tracking-tight text-foreground">
@@ -232,7 +227,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Bottom CTA */}
         <FadeIn className="rounded-xl border border-border bg-secondary p-10 text-center sm:p-14">
           <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Ready to book your next ride?

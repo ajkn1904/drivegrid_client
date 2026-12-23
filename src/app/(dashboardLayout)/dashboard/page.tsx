@@ -69,7 +69,6 @@ export default async function DashboardHomePage() {
         <Badge variant="accent">{overview.role} DASHBOARD</Badge>
       </div>
 
-      {/* KPI cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {cards.map((card) => (
           <Card key={card.label}>
@@ -83,7 +82,6 @@ export default async function DashboardHomePage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        {/* Strict 3-color bar chart */}
         <Card>
           <CardHeader>
             <CardTitle>Bookings by Status</CardTitle>
@@ -110,7 +108,6 @@ export default async function DashboardHomePage() {
           </CardContent>
         </Card>
 
-        {/* Recent bookings */}
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
             <div>

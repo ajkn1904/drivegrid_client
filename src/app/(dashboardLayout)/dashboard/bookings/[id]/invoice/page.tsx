@@ -37,7 +37,6 @@ export default async function BookingInvoicePage({
       <InvoicePrintActions />
 
       <article className="rounded-lg border border-border bg-background p-8 shadow-xs print:rounded-none print:border-0 print:p-0 print:shadow-none">
-        {/* Header */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <span className="flex size-10 items-center justify-center rounded-md bg-primary text-primary-foreground">
@@ -66,7 +65,6 @@ export default async function BookingInvoicePage({
 
         <Separator className="my-6" />
 
-        {/* Parties */}
         <div className="grid gap-6 text-sm sm:grid-cols-2">
           <div className="space-y-1">
             <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
@@ -91,7 +89,6 @@ export default async function BookingInvoicePage({
           </div>
         </div>
 
-        {/* Status strip */}
         <div className="mt-6 flex flex-wrap items-center gap-3 rounded-md border border-border bg-secondary px-4 py-3 text-xs">
           <span className="font-medium text-muted-foreground">Booking Status:</span>
           <Badge variant={booking.status === "CANCELLED" ? "dark" : "default"}>
@@ -103,7 +100,6 @@ export default async function BookingInvoicePage({
           </Badge>
         </div>
 
-        {/* Line items */}
         <div className="mt-6 overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -143,7 +139,6 @@ export default async function BookingInvoicePage({
           </table>
         </div>
 
-        {/* Totals */}
         <div className="mt-6 flex justify-end">
           <div className="w-full max-w-xs space-y-2 text-sm">
             <div className="flex justify-between text-muted-foreground">

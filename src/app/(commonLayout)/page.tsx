@@ -44,10 +44,8 @@ export default async function HomePage() {
 
   return (
     <div>
-      {/* Animated Hero Carousel */}
       <HeroCarousel />
 
-      {/* Value Props */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <FadeIn className="mb-10 max-w-xl space-y-2">
           <span className="text-xs font-semibold tracking-wider text-primary uppercase">
@@ -81,7 +79,6 @@ export default async function HomePage() {
         </StaggerContainer>
       </section>
 
-      {/* Featured Vehicles */}
       <section className="border-t border-border bg-secondary/50 py-16">
         <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
           <FadeIn className="flex flex-wrap items-end justify-between gap-4">
@@ -120,7 +117,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Stats / CTA Band */}
       <section className="border-t border-border bg-slate-950 text-slate-50">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-16 sm:px-6 md:grid-cols-2 lg:px-8">
           <FadeIn direction="right" className="space-y-4">

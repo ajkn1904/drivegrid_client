@@ -27,17 +27,8 @@ export const vehicleFormSchema = z.object({
     .trim()
     .min(10, "Description must be at least 10 characters")
     .max(2000),
-  imageUrlsText: z.string().optional(),
   isAvailable: z.boolean().default(true),
 });
 
 export type TVehicleFormInput = z.input<typeof vehicleFormSchema>;
 export type TVehicleFormValues = z.output<typeof vehicleFormSchema>;
-
-export function parseImageUrls(text?: string): string[] {
-  if (!text?.trim()) return [];
-  return text
-    .split(/\n|,/)
-    .map((line) => line.trim())
-    .filter(Boolean);
-}

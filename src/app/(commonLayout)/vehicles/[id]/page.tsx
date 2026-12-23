@@ -47,7 +47,6 @@ export default async function VehicleDetailsPage({
       </Link>
 
       <div className="grid gap-8 lg:grid-cols-3">
-        {/* Left: gallery & specs */}
         <div className="space-y-6 lg:col-span-2">
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-border bg-secondary">
             {coverImage ? (
@@ -205,7 +204,6 @@ export default async function VehicleDetailsPage({
           </Card>
         </div>
 
-        {/* Right: booking summary & owner */}
         <div className="space-y-6">
           <Card className="sticky top-24">
             <CardHeader>
