@@ -119,17 +119,20 @@ export default function OwnerVehiclesTable({
                   {formatBDT(vehicle.pricePerDay)}
                 </TableCell>
                 <TableCell>
-                  <button
-                    type="button"
-                    disabled={isBusy}
-                    onClick={() => handleToggleAvailability(vehicle)}
-                    className="cursor-pointer disabled:opacity-50"
-                    title="Click to toggle availability"
-                  >
-                    <Badge variant={vehicle.isAvailable ? "accent" : "secondary"}>
-                      {vehicle.isAvailable ? "Available" : "Unavailable"}
-                    </Badge>
-                  </button>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <button
+                      type="button"
+                      disabled={isBusy}
+                      onClick={() => handleToggleAvailability(vehicle)}
+                      className="cursor-pointer disabled:opacity-50"
+                      title="Click to toggle availability"
+                    >
+                      <Badge variant={vehicle.isAvailable ? "accent" : "secondary"}>
+                        {vehicle.isAvailable ? "Available" : "Unavailable"}
+                      </Badge>
+                    </button>
+                    {vehicle.isBooked && <Badge variant="default">Booked</Badge>}
+                  </div>
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center justify-end gap-2">

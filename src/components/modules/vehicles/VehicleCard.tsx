@@ -32,7 +32,11 @@ export default function VehicleCard({ vehicle }: { vehicle: IVehicle }) {
         )}
         <div className="absolute top-3 left-3 flex gap-2">
           <Badge variant="dark">{vehicle.type}</Badge>
-          {!vehicle.isAvailable && <Badge variant="secondary">Unavailable</Badge>}
+          {!vehicle.isAvailable ? (
+            <Badge variant="secondary">Unavailable</Badge>
+          ) : (
+            vehicle.isBooked && <Badge variant="default">Booked</Badge>
+          )}
         </div>
       </div>
 

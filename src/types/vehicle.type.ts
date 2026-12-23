@@ -43,6 +43,8 @@ export interface IVehicle {
   description: string;
   images: string[];
   isAvailable: boolean;
+  isBooked?: boolean;
+  activeBookingCount?: number;
   avgRating: number;
   reviewCount: number;
   createdAt: string;

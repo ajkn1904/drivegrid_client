@@ -68,8 +68,20 @@ export default async function VehicleDetailsPage({
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="dark">{vehicle.type}</Badge>
-              <Badge variant={vehicle.isAvailable ? "accent" : "secondary"}>
-                {vehicle.isAvailable ? "Available for rent" : "Currently unavailable"}
+              <Badge
+                variant={
+                  !vehicle.isAvailable
+                    ? "secondary"
+                    : vehicle.isBooked
+                      ? "default"
+                      : "accent"
+                }
+              >
+                {!vehicle.isAvailable
+                  ? "Currently unavailable"
+                  : vehicle.isBooked
+                    ? "Booked"
+                    : "Available for rent"}
               </Badge>
               <Badge variant="outline">{vehicle.plateNumber}</Badge>
             </div>
@@ -232,6 +244,12 @@ export default async function VehicleDetailsPage({
                   <p className="text-xs text-muted-foreground">Verified Fleet Owner</p>
                 </div>
               </div>
+              {vehicle.isBooked && vehicle.isAvailable && (
+                <p className="rounded-md border border-border bg-secondary px-3 py-2 text-xs text-muted-foreground">
+                  Currently booked for active dates. Check reserved ranges to pick other
+                  available dates.
+                </p>
+              )}
               <BookingWidget
                 vehicleId={vehicle.id}
                 ownerId={vehicle.ownerId}
