@@ -45,5 +45,5 @@ npm run dev
 
 ## Live Links
 
-- Frontend URL: `<add deployed client URL>`
-- Backend API URL: `<add deployed server URL>`
+- Frontend URL: `https://drivegrid-client.vercel.app`
+- Backend API URL: `https://drivegrid-server.vercel.app/api`

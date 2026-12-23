@@ -1,5 +1,7 @@
 const BACKEND_API_URL =
-  process.env.BASE_API_URL || "http://localhost:5000/api";
+  process.env.NEXT_PUBLIC_BASE_API_URL ||
+  process.env.BASE_API_URL ||
+  "http://localhost:5000/api";
 
 interface ServerFetchOptions extends RequestInit {
   accessToken?: string;
