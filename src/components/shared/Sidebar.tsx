@@ -37,9 +37,15 @@ interface SidebarProps {
   userName?: string | null;
   userEmail?: string | null;
   userRole: TRole;
+  pendingRequestsCount?: number;
 }
 
-export default function Sidebar({ userName, userEmail, userRole }: SidebarProps) {
+export default function Sidebar({
+  userName,
+  userEmail,
+  userRole,
+  pendingRequestsCount = 0,
+}: SidebarProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const items = getSidebarItems(userRole);
@@ -85,6 +91,10 @@ export default function Sidebar({ userName, userEmail, userRole }: SidebarProps)
             item.url === "/dashboard"
               ? pathname === "/dashboard"
               : pathname.startsWith(item.url);
+          const showRequestBadge =
+            userRole === "OWNER" &&
+            item.url === "/dashboard/owner/bookings" &&
+            pendingRequestsCount > 0;
 
           return (
             <Link
@@ -99,7 +109,15 @@ export default function Sidebar({ userName, userEmail, userRole }: SidebarProps)
               )}
             >
               <Icon className="size-4 shrink-0" />
-              <span>{item.title}</span>
+              <span className="flex-1">{item.title}</span>
+              {showRequestBadge && (
+                <span
+                  aria-label={`${pendingRequestsCount} unresolved rental requests`}
+                  className="inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 py-0.5 text-[11px] leading-none font-semibold text-primary-foreground"
+                >
+                  {pendingRequestsCount > 99 ? "99+" : pendingRequestsCount}
+                </span>
+              )}
             </Link>
           );
         })}
@@ -131,11 +149,16 @@ export default function Sidebar({ userName, userEmail, userRole }: SidebarProps)
           <ThemeToggle />
           <button
             type="button"
-            className="inline-flex size-9 items-center justify-center rounded-md border border-border"
+            className="relative inline-flex size-9 items-center justify-center rounded-md border border-border"
             onClick={() => setOpen(true)}
             aria-label="Open sidebar"
           >
             <Menu className="size-4" />
+            {userRole === "OWNER" && pendingRequestsCount > 0 && (
+              <span className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-primary text-[10px] font-semibold text-primary-foreground">
+                {pendingRequestsCount > 9 ? "9+" : pendingRequestsCount}
+              </span>
+            )}
           </button>
         </div>
       </div>
