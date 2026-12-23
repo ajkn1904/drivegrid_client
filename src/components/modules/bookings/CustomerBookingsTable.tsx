@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
-import { CalendarCheck, CreditCard, Loader2, XCircle } from "lucide-react";
+import { CalendarCheck, CreditCard, FileText, Loader2, Star, XCircle } from "lucide-react";
 import { IBooking } from "@/src/types";
 import { updateBookingStatus } from "@/src/services/booking/bookingService";
 import { initBookingPayment } from "@/src/services/payment/paymentService";
 import { formatBDT } from "@/src/components/modules/vehicles/VehicleCard";
+import ReviewModal from "@/src/components/modules/reviews/ReviewModal";
 import { Badge } from "@/src/components/ui/badge";
 import { Button } from "@/src/components/ui/button";
 import {
@@ -103,6 +104,11 @@ export default function CustomerBookingsTable({
               booking.status === "PENDING" && booking.paymentStatus !== "PAID";
             const canCancel =
               booking.status === "PENDING" || booking.status === "PAID";
+            const canInvoice =
+              booking.paymentStatus === "PAID" ||
+              booking.status === "APPROVED" ||
+              booking.status === "COMPLETED";
+            const canReview = booking.status === "COMPLETED" && !booking.review;
 
             return (
               <TableRow key={booking.id}>
@@ -155,6 +161,27 @@ export default function CustomerBookingsTable({
                         )}
                         Pay now
                       </Button>
+                    )}
+                    {canInvoice && (
+                      <Button size="sm" variant="outline" asChild>
+                        <Link href={`/dashboard/bookings/${booking.id}/invoice`}>
+                          <FileText className="size-3.5" />
+                          Invoice
+                        </Link>
+                      </Button>
+                    )}
+                    {canReview && (
+                      <ReviewModal
+                        bookingId={booking.id}
+                        vehicleTitle={booking.vehicle.title}
+                        accessToken={accessToken}
+                      />
+                    )}
+                    {booking.review && (
+                      <Badge variant="accent">
+                        <Star className="mr-1 size-3 fill-primary" />
+                        {booking.review.rating}/5
+                      </Badge>
                     )}
                     {canCancel && (
                       <Button

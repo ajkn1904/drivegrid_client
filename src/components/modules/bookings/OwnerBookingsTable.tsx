@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
-import { CalendarCheck, CheckCircle2, Loader2, XCircle } from "lucide-react";
+import { CalendarCheck, CheckCircle2, FileText, Loader2, XCircle } from "lucide-react";
 import { IBooking, TBookingStatus } from "@/src/types";
 import { updateBookingStatus } from "@/src/services/booking/bookingService";
 import { formatBDT } from "@/src/components/modules/vehicles/VehicleCard";
@@ -88,6 +88,10 @@ export default function OwnerBookingsTable({
               booking.status === "PENDING" ||
               booking.status === "PAID" ||
               booking.status === "APPROVED";
+            const canInvoice =
+              booking.paymentStatus === "PAID" ||
+              booking.status === "APPROVED" ||
+              booking.status === "COMPLETED";
 
             return (
               <TableRow key={booking.id}>
@@ -166,6 +170,14 @@ export default function OwnerBookingsTable({
                         onClick={() => handleTransition(booking.id, "COMPLETED")}
                       >
                         Complete
+                      </Button>
+                    )}
+                    {canInvoice && (
+                      <Button size="sm" variant="outline" asChild>
+                        <Link href={`/dashboard/bookings/${booking.id}/invoice`}>
+                          <FileText className="size-3.5" />
+                          Invoice
+                        </Link>
                       </Button>
                     )}
                     {canCancel && (

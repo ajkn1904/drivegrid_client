@@ -68,6 +68,22 @@ export async function getAllBookings(
   return data;
 }
 
+export async function getBookingById(
+  id: string,
+  accessToken: string
+): Promise<IBooking | null> {
+  const res = await serverFetch.get(`/bookings/${id}`, {
+    accessToken,
+    cache: "no-store",
+  });
+  if (res.status === 404 || res.status === 403) return null;
+  const data = await res.json();
+  if (!res.ok || !data?.success) {
+    throw new Error(data?.message || "Failed to load booking details");
+  }
+  return data.data;
+}
+
 export async function updateBookingStatus(
   id: string,
   accessToken: string,

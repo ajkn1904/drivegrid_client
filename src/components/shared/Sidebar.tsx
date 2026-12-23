@@ -121,7 +121,7 @@ export default function Sidebar({ userName, userEmail, userRole }: SidebarProps)
   return (
     <>
       {/* Mobile top bar */}
-      <div className="flex h-14 items-center justify-between border-b border-border bg-background px-4 md:hidden">
+      <div className="flex h-14 items-center justify-between border-b border-border bg-background px-4 md:hidden print:hidden">
         <Link href="/" className="font-semibold tracking-tight">
           Drive<span className="text-primary">Grid</span>
         </Link>
@@ -146,7 +146,7 @@ export default function Sidebar({ userName, userEmail, userRole }: SidebarProps)
       )}
 
       {/* Desktop sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-border bg-background md:block">
+      <aside className="hidden w-64 shrink-0 border-r border-border bg-background md:block print:hidden">
         <div className="sticky top-0 h-screen">{navContent}</div>
       </aside>
     </>

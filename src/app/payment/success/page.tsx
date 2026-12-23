@@ -68,8 +68,15 @@ export default async function PaymentSuccessPage({
           )}
         </CardContent>
 
-        <CardFooter className="flex justify-center gap-3">
-          <Button asChild>
+        <CardFooter className="flex flex-wrap justify-center gap-3">
+          {payment?.booking?.id && (
+            <Button asChild>
+              <Link href={`/dashboard/bookings/${payment.booking.id}/invoice`}>
+                Download Invoice
+              </Link>
+            </Button>
+          )}
+          <Button variant={payment?.booking?.id ? "outline" : "default"} asChild>
             <Link href="/dashboard/customer/my-bookings">View My Bookings</Link>
           </Button>
           <Button variant="outline" asChild>

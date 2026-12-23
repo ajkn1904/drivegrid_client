@@ -31,6 +31,7 @@ export interface IBooking {
     title: string;
     type: TVehicleType;
     city: string;
+    address?: string;
     plateNumber: string;
     pricePerDay: string | number;
     images: string[];
@@ -48,6 +49,12 @@ export interface IBooking {
     phone?: string | null;
   };
   payment?: IPaymentSummary | null;
+  review?: {
+    id: string;
+    rating: number;
+    comment: string;
+    createdAt: string;
+  } | null;
 }
 
 export interface IAdminPayment {
