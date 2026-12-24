@@ -7,15 +7,29 @@ const ROLE_ROUTE_GUARDS: Array<{ prefix: string; roles: string[] }> = [
   { prefix: "/dashboard/customer", roles: ["CUSTOMER", "ADMIN"] },
 ];
 
+function getSafeCallbackUrl(raw: string | null): string {
+  if (
+    raw &&
+    raw.startsWith("/") &&
+    !raw.startsWith("//") &&
+    !raw.startsWith("/login") &&
+    !raw.startsWith("/register")
+  ) {
+    return raw;
+  }
+  return "/dashboard";
+}
+
 export async function proxy(req: NextRequest) {
-  const { pathname, search } = req.nextUrl;
+  const { pathname, search, searchParams } = req.nextUrl;
   const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
 
   const isAuthPage = pathname === "/login" || pathname === "/register";
   const isProtected = pathname.startsWith("/dashboard");
 
   if (isAuthPage && token) {
-    return NextResponse.redirect(new URL("/dashboard", req.url));
+    const target = getSafeCallbackUrl(searchParams.get("callbackUrl"));
+    return NextResponse.redirect(new URL(target, req.url));
   }
 
   if (isProtected && !token) {

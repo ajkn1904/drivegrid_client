@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -55,10 +55,15 @@ const DEMO_ACCOUNTS = [
 ] as const;
 
 export default function LoginForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const rawCallbackUrl = searchParams.get("callbackUrl") || "/dashboard";
-  const callbackUrl = rawCallbackUrl.startsWith("/") ? rawCallbackUrl : "/dashboard";
+  const rawCallbackUrl = searchParams.get("callbackUrl");
+  const hasExplicitCallback =
+    Boolean(rawCallbackUrl) &&
+    rawCallbackUrl!.startsWith("/") &&
+    !rawCallbackUrl!.startsWith("//") &&
+    !rawCallbackUrl!.startsWith("/login") &&
+    !rawCallbackUrl!.startsWith("/register");
+  const callbackUrl = hasExplicitCallback ? rawCallbackUrl! : "/dashboard";
   const authError = searchParams.get("error");
   const [googleLoading, setGoogleLoading] = useState(false);
   const [activeDemo, setActiveDemo] = useState<string | null>(null);
@@ -101,8 +106,7 @@ export default function LoginForm() {
     }
 
     toast.success("Signed in successfully");
-    router.push(callbackUrl);
-    router.refresh();
+    window.location.assign(callbackUrl);
   };
 
   const handleGoogleLogin = async () => {
@@ -218,7 +222,14 @@ export default function LoginForm() {
 
         <CardFooter className="justify-center text-sm text-muted-foreground">
           New to DriveGrid?&nbsp;
-          <Link href="/register" className="font-medium text-primary hover:underline">
+          <Link
+            href={
+              hasExplicitCallback
+                ? `/register?callbackUrl=${encodeURIComponent(callbackUrl)}`
+                : "/register"
+            }
+            className="font-medium text-primary hover:underline"
+          >
             Create an account
           </Link>
         </CardFooter>

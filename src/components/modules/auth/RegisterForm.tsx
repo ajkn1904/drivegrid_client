@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -28,6 +28,15 @@ import { cn } from "@/lib/utils";
 
 export default function RegisterForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const rawCallbackUrl = searchParams.get("callbackUrl");
+  const hasExplicitCallback =
+    Boolean(rawCallbackUrl) &&
+    rawCallbackUrl!.startsWith("/") &&
+    !rawCallbackUrl!.startsWith("//") &&
+    !rawCallbackUrl!.startsWith("/login") &&
+    !rawCallbackUrl!.startsWith("/register");
+  const callbackUrl = hasExplicitCallback ? rawCallbackUrl! : "/dashboard";
 
   const {
     register,
@@ -62,13 +71,16 @@ export default function RegisterForm() {
 
       if (loginRes?.error) {
         toast.success("Account created. Please sign in.");
-        router.push("/login");
+        router.push(
+          hasExplicitCallback
+            ? `/login?callbackUrl=${encodeURIComponent(callbackUrl)}`
+            : "/login"
+        );
         return;
       }
 
       toast.success("Welcome to DriveGrid");
-      router.push("/dashboard");
-      router.refresh();
+      window.location.assign(callbackUrl);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Registration failed");
     }
@@ -173,7 +185,14 @@ export default function RegisterForm() {
 
       <CardFooter className="justify-center text-sm text-muted-foreground">
         Already have an account?&nbsp;
-        <Link href="/login" className="font-medium text-primary hover:underline">
+        <Link
+          href={
+            hasExplicitCallback
+              ? `/login?callbackUrl=${encodeURIComponent(callbackUrl)}`
+              : "/login"
+          }
+          className="font-medium text-primary hover:underline"
+        >
           Sign in
         </Link>
       </CardFooter>
